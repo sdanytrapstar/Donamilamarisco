@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dona Mila Marisco | Marisco Fresco Sob Encomenda em Luanda</title>
+
+  <!-- CSS: Interacoes visuais e layout mobile-first -->
+  <style>
+    :root {
+      --navy: #0B2545;
+      --navy-light: #13315C;
+      --coral: #D95D39;
+      --coral-dark: #B84727;
+      --sand: #F7F9FC;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --blue-bg: #E0F2FE;
+      --blue-text: #0369A1;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--sand);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 28px 20px 34px;
+      text-align: center;
+      border-bottom: 4px solid var(--coral);
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FDE68A;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    header .handle {
+      font-size: 0.95rem;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    header p.subtitle {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      color: #E2E8F0;
+    }
+
+    .alert-raw {
+      max-width: 760px;
+      margin: -18px auto 20px;
+      padding: 0 16px;
+    }
+
+    .alert-raw-box {
+      background: var(--white);
+      border-left: 5px solid var(--coral);
+      border-radius: 10px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .alert-raw-box strong {
+      color: var(--navy);
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FAFCFF;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .product-item.active {
+      border-color: var(--coral);
+      background: #FFF9F7;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-unit {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .product-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .product-price {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--coral-dark);
+      margin-top: 4px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: var(--navy-light);
+    }
+
+    .qty-btn.minus {
+      background: #E2E8F0;
+      color: var(--navy);
+    }
+
+    .qty-btn.minus:hover {
+      background: #CBD5E1;
+    }
+
+    .qty-display {
+      min-width: 54px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .qty-control {
+        align-self: flex-end;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--navy);
+    }
+
+    .summary-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 0.93rem;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row.total {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding-top: 10px;
+    }
+
+    .summary-row.deposit {
+      font-weight: 700;
+      color: var(--coral-dark);
+    }
+
+    .delivery-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pill-free {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .pill-split {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+    }
+
+    .pill-client {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .pill-neutral {
+      background: #E2E8F0;
+      color: #475569;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #16A34A;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-wa:hover {
+      background: #15803D;
+    }
+
+    .btn-wa.disabled {
+      background: #94A3B8;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-copy:hover {
+      background: #F1F5F9;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trust-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .trust-item h4 {
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .trust-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 26px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML: Estrutura principal da pagina -->
+  <header>
+    <div class="badge-top">Luanda • Fresco Sob Encomenda</div>
+    <h1>Dona Mila Marisco</h1>
+    <div class="handle">@donamilamariscos • WhatsApp: +244 923 770 935</div>
+    <p class="subtitle">Marisco fresco seleccionado no dia, conservado com rigor e pesado na sua presença com balança digital.</p>
+  </header>
+
+  <div class="alert-raw">
+    <div class="alert-raw-box">
+      <strong>Nota Importante:</strong> Comercializamos exclusivamente <strong>marisco fresco cru sob encomenda</strong> (não é restaurante nem prato cozinhado). Reserva mediante <strong>50% de sinal</strong> e os restantes <strong>50% no acto da entrega</strong>.
+    </div>
+  </div>
+
+  <main>
+    <section class="card">
+      <h2 class="card-title">1. Monte a Sua Encomenda</h2>
+      <p class="card-desc">Seleccione as quantidades abaixo. O peso total, o frete e o sinal de 50% são calculados automaticamente.</p>
+
+      <div class="product-list" id="productList"></div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="zoneSelect">Zona de Entrega em Luanda</label>
+          <select id="zoneSelect">
+            <option value="proxima">Zona Próxima (arredores da Ilha)</option>
+            <option value="distante">Zona Distante (outros bairros de Luanda)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="neighborhoodInput">Bairro / Ponto de Referência</label>
+          <input type="text" id="neighborhoodInput" placeholder="Ex.: Ingombota, Maianga, Kilamba, Talatona..." />
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Peso Total Seleccionado:</span>
+          <strong id="totalWeightDisplay">0 kg</strong>
+        </div>
+        <div class="summary-row">
+          <span>Condição de Entrega:</span>
+          <span id="deliveryStatusBadge" class="delivery-pill pill-neutral">Seleccione os itens acima</span>
+        </div>
+        <div class="summary-row total">
+          <span>Subtotal dos Produtos:</span>
+          <span id="subtotalDisplay">0 Kz</span>
+        </div>
+        <div class="summary-row deposit">
+          <span>Sinal de 50% (Reserva Express / Transferência):</span>
+          <span id="depositDisplay">0 Kz</span>
+        </div>
+        <div class="summary-row">
+          <span>Restante 50% (Na entrega com balança digital):</span>
+          <strong id="remainingDisplay">0 Kz</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a id="whatsappLink" class="btn-wa disabled" href="#" target="_blank" rel="noopener noreferrer">
+          Enviar Encomenda no WhatsApp (+244 923 770 935)
+        </a>
+        <button type="button" id="copyBtn" class="btn-copy">Copiar Resumo da Encomenda</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">2. Regras Claras de Entrega</h2>
+      <p class="card-desc">A condição de deslocação ajusta-se automaticamente conforme o tipo de marisco, o peso total e a zona de entrega.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Composição do Pedido</th>
+              <th>Zona Próxima</th>
+              <th>Zona Distante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lagosta, Gamba e/ou Camarão</strong><br><span style="color:#64748B;font-size:0.8rem;">(sozinhos ou combinados com outros itens)</span></td>
+              <td>• 1 a 4 kg: cliente paga 100%<br>• <strong>5 kg ou mais: Entrega GRÁTIS</strong></td>
+              <td>• 1 a 4 kg: cliente paga 100%<br>• <strong>5 a 12 kg: Dividido 50/50</strong><br>• <strong>13 kg ou mais: Entrega GRÁTIS</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Apenas Caranguejo Fresco</strong><br><span style="color:#64748B;font-size:0.8rem;">(vendido em lotes fechados de 5 kg)</span></td>
+              <td>• 5 kg ou 10 kg (1–2 lotes): cliente paga 100%<br>• <strong>15 kg+ (3+ lotes): Entrega GRÁTIS</strong></td>
+              <td>• 5 kg ou 10 kg (1–2 lotes): cliente paga 100%<br>• <strong>15 kg+ (3+ lotes): Dividido 50/50</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Apenas Mexilhão e/ou Amêijoa</strong></td>
+              <td>• <strong>Cliente paga 100%</strong> (qualquer peso)</td>
+              <td>• <strong>Cliente paga 100%</strong> (qualquer peso)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">3. Garantia de Frescura e Pesagem Real</h2>
+      <p class="card-desc">Procedimento rigoroso da recolha até à porta da sua casa.</p>
+
+      <div class="trust-grid">
+        <div class="trust-item">
+          <h4>Lagosta Viva e Húmida</h4>
+          <p>Transportada fresca e húmida, sem contacto directo com o gelo e sem saco hermético para preservar a vitalidade.</p>
+        </div>
+        <div class="trust-item">
+          <h4>Cadeia de Frio em Caixa Térmica</h4>
+          <p>Gamba, camarão, caranguejo, mexilhão e amêijoa seguem acondicionados em caixa térmica com gelo renovado.</p>
+        </div>
+        <div class="trust-item">
+          <h4>Balança Digital na Entrega</h4>
+          <p>Conferência transparente do peso real diante do cliente antes do pagamento dos 50% finais.</p>
+        </div>
+        <div class="trust-item">
+          <h4>Pagamento Seguro (50% / 50%)</h4>
+          <p>Reserva confirmada com 50% via Multicaixa Express ou transferência bancária e 50% no acto da entrega.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Dona Mila Marisco</strong> (@donamilamariscos) • Luanda, Angola • Encomendas: +244 923 770 935
+  </footer>
+
+  <!-- JavaScript: Calculo de pesos, frete, sinal de 50% e link WhatsApp -->
+  <script>
+    const WHATSAPP_PHONE = "244923770935";
+
+    const PRODUCTS = [
+      {
+        id: "lagosta",
+        name: "Lagosta Viva",
+        unitLabel: "1 kg",
+        kgPerUnit: 1,
+        price: 24899,
+        note: "Fresca e húmida (sem contacto directo com gelo)"
+      },
+      {
+        id: "gamba",
+        name: "Gamba Conservada",
+        unitLabel: "1 kg",
+        kgPerUnit: 1,
+        price: 24499,
+        note: "Seleccionada e conservada em caixa térmica"
+      },
+      {
+        id: "camarao",
+        name: "Camarão Fresco",
+        unitLabel: "1 kg",
+        kgPerUnit: 1,
+        price: 23999,
+        note: "Fresco sob encomenda e pesado na hora"
+      },
+      {
+        id: "caranguejo",
+        name: "Caranguejo Fresco (Lote 5 kg)",
+        unitLabel: "Lote 5 kg",
+        kgPerUnit: 5,
+        price: 12999,
+        note: "Saída exclusiva em lotes fechados de 5 kg"
+      },
+      {
+        id: "mexilhao",
+        name: "Mexilhão Fresco",
+        unitLabel: "1 kg",
+        kgPerUnit: 1,
+        price: 2899,
+        note: "Ideal para acompanhar pedidos ou mariscadas"
+      },
+      {
+        id: "ameijoa",
+        name: "Amêijoa Fresca",
+        unitLabel: "1 kg",
+        kgPerUnit: 1,
+        price: 2899,
+        note: "Fresca sob reserva e acondicionada a frio"
+      }
+    ];
+
+    const quantities = {
+      lagosta: 0,
+      gamba: 0,
+      camarao: 0,
+      caranguejo: 0,
+      mexilhao: 0,
+      ameijoa: 0
+    };
+
+    function formatKz(value) {
+      return Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Kz";
+    }
+
+    function evaluateDeliveryRule(zone, totalKg) {
+      const hasPremium = (quantities.lagosta + quantities.gamba + quantities.camarao) > 0;
+      const hasCrab = quantities.caranguejo > 0;
+      const hasShellfish = (quantities.mexilhao + quantities.ameijoa) > 0;
+
+      if (totalKg === 0) {
+        return {
+          label: "Seleccione os itens acima",
+          pillClass: "pill-neutral",
+          waText: "A definir"
+        };
+      }
+
+      if (!hasPremium && !hasCrab && hasShellfish) {
+        return {
+          label: "Cliente paga 100% da deslocação",
+          pillClass: "pill-client",
+          waText: "Cliente paga 100% da deslocação (pedido exclusivo de mexilhão/amêijoa)"
+        };
+      }
+
+      if (!hasPremium && hasCrab && !hasShellfish) {
+        const crabKg = quantities.caranguejo * 5;
+        if (zone === "proxima") {
+          if (crabKg >= 15) {
+            return {
+              label: "Entrega GRÁTIS (15 kg+ na Zona Próxima)",
+              pillClass: "pill-free",
+              waText: "Entrega GRÁTIS (15 kg ou mais de caranguejo na Zona Próxima)"
+            };
+          }
+          return {
+            label: "Cliente paga 100% (grátis a partir de 15 kg)",
+            pillClass: "pill-client",
+            waText: "Cliente paga 100% da deslocação (caranguejo abaixo de 15 kg)"
+          };
+        } else {
+          if (crabKg >= 15) {
+            return {
+              label: "Frete dividido 50/50 (15 kg+ na Zona Distante)",
+              pillClass: "pill-split",
+              waText: "Frete dividido 50/50 (metade cliente, metade Dona Mila)"
+            };
+          }
+          return {
+            label: "Cliente paga 100% (dividido 50/50 a partir de 15 kg)",
+            pillClass: "pill-client",
+            waText: "Cliente paga 100% da deslocação (caranguejo abaixo de 15 kg na Zona Distante)"
+          };
+        }
+      }
+
+      if (zone === "proxima") {
+        if (totalKg >= 5) {
+          return {
+            label: "Entrega GRÁTIS (5 kg+ na Zona Próxima)",
+            pillClass: "pill-free",
+            waText: "Entrega GRÁTIS (pedido a partir de 5 kg na Zona Próxima)"
+          };
+        }
+        return {
+          label: "Cliente paga 100% (grátis a partir de 5 kg)",
+          pillClass: "pill-client",
+          waText: "Cliente paga 100% da deslocação (abaixo de 5 kg)"
+        };
+      } else {
+        if (totalKg >= 13) {
+          return {
+            label: "Entrega GRÁTIS (13 kg+ na Zona Distante)",
+            pillClass: "pill-free",
+            waText: "Entrega GRÁTIS (pedido a partir de 13 kg na Zona Distante)"
+          };
+        }
+        if (totalKg >= 5) {
+          return {
+            label: "Frete dividido 50/50 (5 a 12 kg)",
+            pillClass: "pill-split",
+            waText: "Frete dividido 50/50 (metade cliente, metade Dona Mila)"
+          };
+        }
+        return {
+          label: "Cliente paga 100% (50/50 a partir de 5 kg)",
+          pillClass: "pill-client",
+          waText: "Cliente paga 100% da deslocação (abaixo de 5 kg na Zona Distante)"
+        };
+      }
+    }
+
+    function buildWhatsAppMessage(totalKg, subtotal, deposit, remaining, deliveryInfo) {
+      const zoneSelect = document.getElementById("zoneSelect");
+      const zoneLabel = zoneSelect.options[zoneSelect.selectedIndex].text;
+      const neighborhood = document.getElementById("neighborhoodInput").value.trim() || "A informar";
+
+      const lines = [
+        "Olá *Dona Mila Marisco* (@donamilamariscos)! Gostaria de fazer a seguinte encomenda:",
+        "• *Bairro / Referência:* " + neighborhood,
+        "• *Itens Seleccionados (Produto Fresco Cru):*"
+      ];
+
+      PRODUCTS.forEach((prod) => {
+        const qty = quantities[prod.id];
+        if (qty > 0) {
+          const itemTotal = qty * prod.price;
+          const unitText = prod.id === "caranguejo"
+            ? qty + " lote(s) (" + (qty * 5) + " kg)"
+            : qty + " kg";
+          lines.push("  - " + prod.name + ": " + unitText + " (" + formatKz(itemTotal) + ")");
+        }
+      });
+
+      lines.push(
+        "• *Peso Total:* " + totalKg + " kg",
+        "• *Zona de Entrega:* " + zoneLabel,
+        "• *Condição de Entrega:* " + deliveryInfo.waText,
+        "• *Subtotal dos Produtos:* " + formatKz(subtotal),
+        "• *Sinal de 50% (Reserva via Express/Transferência):* " + formatKz(deposit),
+        "• *Restante 50% (No acto da entrega com balança digital):* " + formatKz(remaining)
+      );
+
+      return lines.join("\n");
+    }
+
+    function renderProducts() {
+      const listEl = document.getElementById("productList");
+      listEl.innerHTML = "";
+
+      PRODUCTS.forEach((prod) => {
+        const qty = quantities[prod.id];
+        const qtyLabel = prod.id === "caranguejo"
+          ? (qty * 5) + " kg"
+          : qty + " kg";
+
+        const itemEl = document.createElement("div");
+        itemEl.className = "product-item" + (qty > 0 ? " active" : "");
+        itemEl.innerHTML =
+          '<div class="product-info">' +
+            '<div class="product-name">' +
+              '<span>' + prod.name + '</span>' +
+              '<span class="tag-unit">' + prod.unitLabel + '</span>' +
+            '</div>' +
+            '<div class="product-note">' + prod.note + '</div>' +
+            '<div class="product-price">' + formatKz(prod.price) + ' / ' + prod.unitLabel + '</div>' +
+          '</div>' +
+          '<div class="qty-control">' +
+            '<button type="button" class="qty-btn minus" data-id="' + prod.id + '" data-delta="-1" aria-label="Diminuir ' + prod.name + '">−</button>' +
+            '<span class="qty-display">' + qtyLabel + '</span>' +
+            '<button type="button" class="qty-btn plus" data-id="' + prod.id + '" data-delta="1" aria-label="Aumentar ' + prod.name + '">+</button>' +
+          '</div>';
+        listEl.appendChild(itemEl);
+      });
+
+      listEl.querySelectorAll(".qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const delta = parseInt(btn.getAttribute("data-delta"), 10);
+          quantities[id] = Math.max(0, quantities[id] + delta);
+          updateCalculator();
+        });
+      });
+    }
+
+    let latestMessage = "";
+
+    function updateCalculator() {
+      renderProducts();
+
+      let totalKg = 0;
+      let subtotal = 0;
+
+      PRODUCTS.forEach((prod) => {
+        const qty = quantities[prod.id];
+        totalKg += qty * prod.kgPerUnit;
+        subtotal += qty * prod.price;
+      });
+
+      const deposit = Math.round(subtotal * 0.5);
+      const remaining = subtotal - deposit;
+
+      const zone = document.getElementById("zoneSelect").value;
+      const deliveryInfo = evaluateDeliveryRule(zone, totalKg);
+
+      document.getElementById("totalWeightDisplay").textContent = totalKg + " kg";
+      document.getElementById("subtotalDisplay").textContent = formatKz(subtotal);
+      document.getElementById("depositDisplay").textContent = formatKz(deposit);
+      document.getElementById("remainingDisplay").textContent = formatKz(remaining);
+
+      const badge = document.getElementById("deliveryStatusBadge");
+      badge.textContent = deliveryInfo.label;
+      badge.className = "delivery-pill " + deliveryInfo.pillClass;
+
+      const waLink = document.getElementById("whatsappLink");
+      if (totalKg > 0) {
+        latestMessage = buildWhatsAppMessage(totalKg, subtotal, deposit, remaining, deliveryInfo);
+        waLink.href = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(latestMessage);
+        waLink.classList.remove("disabled");
+      } else {
+        latestMessage = "";
+        waLink.href = "#";
+        waLink.classList.add("disabled");
+      }
+    }
+
+    document.getElementById("zoneSelect").addEventListener("change", updateCalculator);
+    document.getElementById("neighborhoodInput").addEventListener("input", updateCalculator);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!latestMessage) {
+        alert("Seleccione pelo menos 1 item antes de copiar o resumo.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(latestMessage);
+        const btn = document.getElementById("copyBtn");
+        const originalText = btn.textContent;
+        btn.textContent = "Resumo Copiado!";
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      } catch (err) {
+        alert("Não foi possível copiar automaticamente. Use o botão verde do WhatsApp.");
+      }
+    });
+
+    updateCalculator();
+  </script>
+</body>
+</html>
